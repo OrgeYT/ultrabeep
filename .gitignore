@@ -3,6 +3,8 @@
 .vs
 /node_modules
 /website/**/beepbox*.js
+!/website/beepbox_editor.min.js
+!/website/beepbox_editor.min.js.map
 /website/**/beepbox*.js.map
 /website/beepbox_offline.html
 /website/jummbox_offline.html
