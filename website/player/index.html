@@ -55,6 +55,12 @@
 		}
 		
 		if (browserHasRequiredFeatures()) {
+			// Chromatic voice samples (large): load async, the player doesn't wait for them
+			var chromaticsRef = document.createElement("script");
+			chromaticsRef.async = true;
+			chromaticsRef.src = "../fnf_chromatics.js";
+			document.head.appendChild(chromaticsRef);
+
 			// Go ahead and load js beepbox editor interface:
 			var fileref = document.createElement("script");
 			fileref.setAttribute("type", "text/javascript");
