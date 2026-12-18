@@ -7,12 +7,6 @@ import { HTML } from "imperative-html/dist/esm/elements-strict";
 
 const {button, div, h2, p, select, option, iframe} = HTML;
 
-// Recovered songs are previewed by loading the editor with the song in the URL hash.
-// Online: load the starter page. Offline: the single HTML file is its own starter page.
-function recoveryStarterUrl(): string {
-	if (OFFLINE) return window.location.href.split("#")[0];
-	return "https://orgeyt.github.io/ultrabeep/website/";
-}
 
 export class SongRecoveryPrompt implements Prompt {
 	private readonly _songContainer: HTMLDivElement = div();
@@ -46,13 +40,13 @@ export class SongRecoveryPrompt implements Prompt {
 				
 			const removeButton: HTMLButtonElement = button({ type: "button", class: "remove-instrument" });
 				const player: HTMLIFrameElement = iframe({style: "width: 100%; height: 60px; border: none; display: block;"});
-			player.src = recoveryStarterUrl() + "#song=" + window.localStorage.getItem(versionToKey(song.versions[0]));
+			player.src = "player/" + (OFFLINE ? "index.html" : "") + "#song=" + window.localStorage.getItem(versionToKey(song.versions[0]));
 				const container: HTMLDivElement = div({style: "margin: 4px 0;"}, div({class: "instrument-bar"}, div({class: "selectContainer no-underline", style: "width: 91%; margin: 2px 0;"}, versionMenu), removeButton), player);
 			this._songContainer.appendChild(container);
 				
 			versionMenu.addEventListener("change", () => {
 				const version: RecoveredVersion = song.versions[versionMenu.selectedIndex];
-				player.contentWindow!.location.replace(recoveryStarterUrl() + "#song=" + window.localStorage.getItem(versionToKey(version)));
+				player.contentWindow!.location.replace("player/" + (OFFLINE ? "index.html" : "") + "#song=" + window.localStorage.getItem(versionToKey(version)));
 				player.contentWindow!.dispatchEvent(new Event("hashchange"));
 			});
 
