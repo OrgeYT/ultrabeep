@@ -11794,13 +11794,16 @@ export class Synth {
         if (src == undefined) return {sr: 22050, pitches: [], oneShot: name != "bf chromatic", samples: [], nearest: []};
         const pitches: number[] = src.pitches;
         // Original project style: each marker plays once from the start of its file (no loop, no trim).
-        const oneShot: boolean = name != "bf chromatic";
+        // packs can give their own loop region (fractions of the sample); otherwise BF loops and the others play once
+        const loopFrac: number[] | undefined = src ? src.loop : undefined;
+        const oneShot: boolean = loopFrac == undefined && name != "bf chromatic";
         const samples: {data: Float32Array, start: number, end: number}[] = src.samples.map((b64: string) => {
             const raw: string = atob(b64);
             const data: Float32Array = new Float32Array(raw.length >> 1);
             for (let i: number = 0; i < data.length; i++) data[i] = (((raw.charCodeAt(2 * i) | (raw.charCodeAt(2 * i + 1) << 8)) << 16) >> 16) / 32768;
             if (oneShot) return {data, start: 0, end: data.length};
-            const start: number = (data.length * 0.35) | 0, end: number = (data.length * 0.85) | 0, fade: number = (data.length * 0.12) | 0;
+            const a: number = loopFrac ? loopFrac[0] : 0.35, b: number = loopFrac ? loopFrac[1] : 0.85;
+            const start: number = (data.length * a) | 0, end: number = (data.length * b) | 0, fade: number = ((end - start) * 0.12) | 0;
             for (let i: number = 0; i < fade; i++) { const t: number = i / fade; data[end - fade + i] = data[end - fade + i] * (1 - t) + data[start - fade + i] * t; }
             return {data, start, end};
         });

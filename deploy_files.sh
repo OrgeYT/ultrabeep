@@ -3,6 +3,7 @@ mkdir -p to_deploy/player
 mkdir -p to_deploy/theme_resources
 
 cp website/beepbox_editor.min.js to_deploy/
+cp website/fnf_chromatics.js to_deploy/
 # TODO: see if something can be done about the bugs the service worker causes
 # cp website/service_worker.js to_deploy/
 

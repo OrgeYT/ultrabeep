@@ -76,13 +76,13 @@ export function createExtraTools(doc: SongDocument): HTMLElement {
 
     <h4>Spam</h4>
     <div class="row"><label>Style</label><div class="selectContainer"><select id="xstyle"><option value="split">Spamify melody</option><option value="jack">Jackhammer</option><option value="trill">Trill</option><option value="stairs">Stairs</option><option value="random">Random chaos</option></select></div></div>
-    <div class="row"><label>Per beat</label><div class="selectContainer"><select id="xrate"><option>4</option><option>6</option><option selected>8</option><option>12</option><option>32</option><option>64</option><option>192</option></select></div></div>
+    <div class="row"><label>Per beat</label><div class="selectContainer"><select id="xrate"><option>4</option><option>6</option><option selected>8</option><option>12</option><option>16</option><option>32</option><option>64</option><option>192</option></select></div></div>
     <div class="row"><label>Base note</label><div class="selectContainer"><select id="xbase"></select></div></div>
     <div class="row"><button id="xgen">Generate spam</button></div>
     <div class="msg">Uses the selected notes, or the whole bar if none are selected.</div>
 
     <h4>Boyfriend voice</h4>
-    <div class="row"><div class="selectContainer"><select id="xvoice"><option value="bf chromatic">BF chromatic</option><option value="chromatic longname">Longname</option><option value="chromatic orgeyt">OrgeYT</option><option value="chromatic cedric">Cedric</option><option value="chromatic fresh">Fresh BF</option><option value="chromatic bambi">Bambi</option><option value="chromatic bandu">Bandu</option><option value="chromatic hello">Hello Penguin</option><option value="chromatic burger">Burger</option><option value="chromatic redmungus">Red Mungus</option></select></div><button id="xbf">Use voice</button></div>
+    <div class="row"><div class="selectContainer"><select id="xvoice"><option value="bf chromatic">BF chromatic</option><option value="chromatic longname">Longname</option><option value="chromatic orgeyt">OrgeYT</option><option value="chromatic cedric">Cedric</option><option value="chromatic fresh">Fresh BF</option><option value="chromatic bambi">Bambi</option><option value="chromatic bandu">Bandu</option><option value="chromatic hello">Hello Penguin</option><option value="chromatic burger">Burger</option><option value="chromatic redmungus">Red Mungus</option><option value="chromatic shaggy">Shaggy</option></select></div><button id="xbf">Use voice</button></div>
     <div class="row"><div class="selectContainer"><select id="xlayer"><option value="down">Octave down</option><option value="up">Octave up</option><option value="alt">Every other note</option><option value="clear">Remove layers</option></select></div><button id="xlayerbtn">Octave layer</button></div>
 
     <h4>Vowel slide</h4>

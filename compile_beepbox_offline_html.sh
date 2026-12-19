@@ -7,6 +7,7 @@ sed \
 	-e '/INSERT_JQUERY_MIN_JS_HERE/{r website/offline/jquery-3.4.1.min.js' -e 'd' -e '}' \
 	-e '/INSERT_SELECT2_MIN_JS_HERE/{r website/offline/select2.min.js' -e 'd' -e '}' \
 	-e '/INSERT_SELECT2_CSS_HERE/{r website/offline/select2.min.css' -e 'd' -e '}' \
+	-e '/INSERT_BF_HERE/{r website/bf_samples.js' -e 'd' -e '}' \
 	-e '/INSERT_DRUMSAMPLES_SCRIPT_HERE/{r website/drumsamples.js' -e 'd' -e '}' \
 	-e '/INSERT_KIRBYSAMPLES_SCRIPT_HERE/{r website/kirby_samples.js' -e 'd' -e '}' \
 	-e '/INSERT_SAMPLES_SCRIPT_HERE/{r website/samples.js' -e 'd' -e '}' \
@@ -16,4 +17,4 @@ sed \
 	-e '/INSERT_MARIOPAINTBOXSAMPLES_SCRIPT_HERE/{r website/mario_paintbox_samples.js' -e 'd' -e '}' \
 	-e '/INSERT_NINTARIBOXSAMPLES_SCRIPT_HERE/{r website/nintaribox_samples.js' -e 'd' -e '}' \
 	t.html \
-	> /mnt/user-data/outputs/ultrabox-fnf.html
+	> /mnt/user-data/outputs/ultrabeep.html

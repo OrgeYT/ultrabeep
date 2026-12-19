@@ -921,6 +921,7 @@ export class Config {
 		{ name: "freehand", stepsPerBeat: 192, /*ticksPerArpeggio: 3, arpeggioPatterns: [[0], [0, 1], [0, 1, 2, 1], [0, 1, 2, 3]]*/ roundUpThresholds: null },
 		{ name: "÷32", stepsPerBeat: 32, roundUpThresholds: null },
 		{ name: "÷64", stepsPerBeat: 64, roundUpThresholds: null },
+		{ name: "÷16", stepsPerBeat: 16, roundUpThresholds: null },
 	]);
 
     public static readonly instrumentTypeNames: ReadonlyArray<string> = ["chip", "FM", "noise", "spectrum", "drumset", "harmonics", "PWM", "Picked String", "supersaw", "custom chip", "mod", "FM6op"];
@@ -1045,8 +1046,9 @@ export class Config {
         { name: "chromatic hello", expression: 4.8, samples: centerWave([0.0, 1.0, 0.0, -1.0]) },
         { name: "chromatic burger", expression: 4.8, samples: centerWave([0.0, 1.0, 0.0, -1.0]) },
         { name: "chromatic redmungus", expression: 4.8, samples: centerWave([0.0, 1.0, 0.0, -1.0]) },
+        { name: "chromatic shaggy", expression: 4.8, samples: centerWave([0.0, 1.0, 0.0, -1.0]) },
 ]);
-    public static readonly fnfChromaticNames: string[] = ["bf chromatic", "chromatic longname", "chromatic orgeyt", "chromatic cedric", "chromatic fresh", "chromatic bambi", "chromatic bandu", "chromatic hello", "chromatic burger", "chromatic redmungus"];
+    public static readonly fnfChromaticNames: string[] = ["bf chromatic", "chromatic longname", "chromatic orgeyt", "chromatic cedric", "chromatic fresh", "chromatic bambi", "chromatic bandu", "chromatic hello", "chromatic burger", "chromatic redmungus", "chromatic shaggy"];
     public static isFnfChromatic(name: string): boolean { return Config.fnfChromaticNames.indexOf(name) != -1; }
 	public static chipWaves: DictionaryArray<ChipWave> = rawChipToIntegrated(Config.rawChipWaves);
 	public static rawRawChipWaves: DictionaryArray<ChipWave> = Config.rawChipWaves;
